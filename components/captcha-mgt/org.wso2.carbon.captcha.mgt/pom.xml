@@ -35,10 +35,6 @@
             <artifactId>org.wso2.carbon.registry.core</artifactId>
         </dependency>
         <dependency>
-            <groupId>kaptcha.wso2</groupId>
-            <artifactId>kaptcha</artifactId>
-        </dependency>
-        <dependency>
             <groupId>org.testng</groupId>
             <artifactId>testng</artifactId>
             <scope>test</scope>
@@ -59,8 +55,6 @@
                             org.wso2.carbon.captcha.mgt.internal.*,
                         </Private-Package>
                         <Import-Package>
-                            com.google.code.kaptcha,
-                            com.google.code.kaptcha.util,
                             javax.imageio,
 
                             org.apache.axis2.*; version="${axis2.osgi.version.range}",

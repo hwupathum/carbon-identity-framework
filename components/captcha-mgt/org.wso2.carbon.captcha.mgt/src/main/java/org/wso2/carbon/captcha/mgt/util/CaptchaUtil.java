@@ -18,14 +18,13 @@
  */
 package org.wso2.carbon.captcha.mgt.util;
 
-import com.google.code.kaptcha.Producer;
-import com.google.code.kaptcha.util.Config;
 import org.apache.axis2.AxisFault;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 import org.wso2.carbon.CarbonConstants;
 import org.wso2.carbon.captcha.mgt.beans.CaptchaInfoBean;
 import org.wso2.carbon.captcha.mgt.constants.CaptchaMgtConstants;
+import org.wso2.carbon.captcha.mgt.internal.CaptchaGenerator;
 import org.wso2.carbon.captcha.mgt.internal.CaptchaMgtServiceComponent;
 import org.wso2.carbon.context.PrivilegedCarbonContext;
 import org.wso2.carbon.registry.core.*;
@@ -42,11 +41,10 @@ import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.util.Date;
-import java.util.Properties;
 import java.util.UUID;
 
 /**
- * CaptchaUtil - Captcha related Utility methods (for kaptcha).
+ * CaptchaUtil - Captcha related Utility methods.
  */
 public class CaptchaUtil {
     private static final Log log = LogFactory.getLog(CaptchaUtil.class);
@@ -138,11 +136,8 @@ public class CaptchaUtil {
         String imagePath = CaptchaMgtConstants.CAPTCHA_IMAGES_PATH +
                 RegistryConstants.PATH_SEPARATOR + randomSecretKey + ".jpg";
 
-        Config config = new Config(new Properties());
-        Producer captchaProducer = config.getProducerImpl();
-        String captchaText = captchaProducer.createText();
-
-        BufferedImage image = captchaProducer.createImage(captchaText);
+        String captchaText = CaptchaGenerator.generateText();
+        BufferedImage image = CaptchaGenerator.generateImage(captchaText);
 
         File tempFile = File.createTempFile("temp-", ".jpg");
 
